@@ -178,7 +178,7 @@ struct BlockTab: View {
     private var primaryAction: some View {
         switch readiness {
         case .needsScreenTime where !appState.isBlocking:
-            PrimaryButton(title: "Allow Screen Time", accessibilityID: AccessibilityID.homeAllowScreenTime) {
+            PrimaryButton(title: "Continue", accessibilityID: AccessibilityID.homeAllowScreenTime) {
                 allowScreenTime()
             }
         case .needsKey where !appState.isBlocking:

@@ -142,7 +142,7 @@ struct OnboardingView: View {
         if requesting { return "Asking..." }
         switch page {
         case 0: return "Continue"
-        case 1: return screenTimeNote == nil ? "Allow Screen Time" : "Continue"
+        case 1: return "Continue"
         case 2: return "Continue"
         default: return appState.keys.isEmpty ? "Add Key" : "Get Started"
         }
