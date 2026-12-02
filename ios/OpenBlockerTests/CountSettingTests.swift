@@ -30,12 +30,12 @@ final class CountSettingTests: XCTestCase {
     }
 }
 
-/// The app's links all use openblocker.org; the old vercel.app host is gone.
+/// The app's web pages live on opena.tech; the old vercel.app host is gone.
 final class LinkDomainTests: XCTestCase {
-    func testLinksUseOpenBlockerOrg() {
-        XCTAssertEqual(OpenBlockerLinks.projectPage.host, "openblocker.org")
-        XCTAssertEqual(OpenBlockerLinks.privacy.absoluteString, "https://openblocker.org/privacy")
-        XCTAssertEqual(OpenBlockerLinks.feedback.absoluteString, "https://openblocker.org/feedback")
+    func testLinksUseOpenaTech() {
+        XCTAssertEqual(OpenBlockerLinks.projectPage.absoluteString, "https://opena.tech/open-blocker")
+        XCTAssertEqual(OpenBlockerLinks.privacy.absoluteString, "https://opena.tech/open-blocker/privacy")
+        XCTAssertEqual(OpenBlockerLinks.feedback.absoluteString, "https://opena.tech/open-blocker/support")
     }
     
     func testNoSourceStringContainsVercelApp() throws {

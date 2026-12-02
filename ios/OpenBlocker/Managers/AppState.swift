@@ -200,7 +200,14 @@ class AppState: ObservableObject {
         saveConfig()
     }
     
+    /// Modes are locked while blocked: editing one would change the live
+    /// shield (e.g. adding an app to an "Allow only" mode unblocks it).
+    var canEditModes: Bool {
+        !isBlocking
+    }
+    
     func updateMode(_ mode: BlockMode) {
+        guard canEditModes else { return }
         if let index = config.modes.firstIndex(where: { $0.id == mode.id }) {
             config.modes[index] = mode
             saveConfig()
