@@ -26,6 +26,11 @@ struct ModeEditScreen: View {
         _selection = State(initialValue: mode?.selection ?? FamilyActivitySelection())
     }
     
+    /// An existing mode can't be changed while blocked.
+    private var isLocked: Bool {
+        mode != nil && !appState.canEditModes
+    }
+    
     private var isChoosingTemplate: Bool {
         mode == nil && template == nil
     }
@@ -118,15 +123,20 @@ struct ModeEditScreen: View {
                 ? SheetAction(systemImage: "chevron.left", accessibilityLabel: "Templates") { template = nil }
                 : nil,
             trailing: closeAction,
-            primary: SheetAction(title: "Save mode", isEnabled: ModeName.validated(name) != nil) { save() }
+            primary: SheetAction(title: "Save mode", isEnabled: !isLocked && ModeName.validated(name) != nil) { save() }
         ) {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: Space.s) {
+                    if isLocked {
+                        InfoNote(text: "You can't change a mode while you're blocked. Scan your key to unblock first.")
+                    }
+                    
                     SettingsGroup {
                         FormTextField(label: "Name", placeholder: ModeName.placeholder, text: $name)
                             .focused($nameFocused)
                             .accessibilityIdentifier(AccessibilityID.modeName)
                     }
+                    .disabled(isLocked)
                     
                     SettingsGroup {
                         VStack(alignment: .leading, spacing: Space.s) {
@@ -169,6 +179,8 @@ struct ModeEditScreen: View {
                                  : "Everything is blocked except the apps you pick.")
                             .padding([.horizontal, .bottom], Space.m)
                     }
+                    .disabled(isLocked)
+                    .opacity(isLocked ? 0.5 : 1)
                     
                     if mode == nil, let summary = template?.scheduleSummary {
                         SettingsGroup {
@@ -196,6 +208,7 @@ struct ModeEditScreen: View {
     }
     
     private func save() {
+        guard !isLocked else { return }
         guard let validName = ModeName.validated(name) else { return }
         if var updated = mode {
             updated.name = validName
