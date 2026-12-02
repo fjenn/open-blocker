@@ -69,7 +69,7 @@ targets:
         CFBundleInfoDictionaryVersion: "6.0"
         CFBundleName: $(PRODUCT_NAME)
         CFBundlePackageType: APPL
-        CFBundleShortVersionString: "1.0.6"
+        CFBundleShortVersionString: "1.0.7"
         CFBundleVersion: "20"
         LSRequiresIPhoneOS: true
         UILaunchStoryboardName: LaunchScreen
@@ -132,7 +132,7 @@ targets:
       path: OpenBlockerMonitor/Info.plist
       properties:
         CFBundleDisplayName: Open Blocker Monitor
-        CFBundleShortVersionString: "1.0.6"
+        CFBundleShortVersionString: "1.0.7"
         CFBundleVersion: "20"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
